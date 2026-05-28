@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { JsonLdOrganization, JsonLdWebApplication, JsonLdFaq } from "@/components/json-ld";
 import { Toaster } from "sonner";
 import Script from "next/script";
+import { AdoraAnalytics } from "@/components/adora-analytics";
 import "./globals.css";
 
 const inter = Inter({
@@ -79,17 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "984f607851734c41b2696cc7dfbd927b"}'
         />
-        <Script
-          src="https://adora-cdn.com/adora-start.js"
-          strategy="afterInteractive"
-          onLoad={() => {
-            (window as unknown as { adoraStart: (opts: { orgId: string; uid: string; properties: Record<string, unknown> }) => void }).adoraStart({
-              orgId: "25a750d5-0974-4ec4-b478-60c4bfecfa15",
-              uid: "",
-              properties: {},
-            });
-          }}
-        />
+        <AdoraAnalytics />
       </body>
     </html>
   );
