@@ -5,7 +5,7 @@ import { JsonLdSoftwareApplication } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "KESt Calculator Austria – Calculate Capital Gains Tax – KestKlar",
   description:
-    "Free KESt calculator: compute the 27.5% Austrian capital gains tax on dividends, realised gains, and deemed distributions. With loss netting and foreign withholding tax credit per §27 EStG.",
+    "Free KESt calculator: compute the 27.5% Austrian capital gains tax on dividends, realised gains, and deemed distributions. With loss netting and an estimated foreign tax credit in simple cases.",
   alternates: { canonical: "https://kestklar.at/en/tools/kest-calculator" },
 };
 
@@ -15,7 +15,7 @@ export default function KestCalculatorPage() {
       <JsonLdSoftwareApplication
         name="KESt Calculator Austria"
         url="https://kestklar.at/en/tools/kest-calculator"
-        description="Free online calculator for Austrian capital gains tax (27.5%) with loss netting per §27 Abs 8 EStG and foreign withholding tax credit."
+        description="Free online calculator for Austrian capital gains tax (27.5%) with loss netting per §27 Abs 8 EStG and an estimated foreign tax credit in simple cases."
       />
 
       <div className="mb-10">
@@ -28,7 +28,7 @@ export default function KestCalculatorPage() {
         <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
           Calculate your Austrian capital gains tax (27.5%) on dividends, realised gains, and
           deemed distributions (AgE) — including automatic loss netting per §27 Abs 8 EStG
-          and foreign withholding tax credit.
+          and an estimated foreign tax credit in simple cases.
         </p>
       </div>
 

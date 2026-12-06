@@ -1,6 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
+import { estimateKest } from "@/lib/kest-estimate";
+
+function amount(value: string) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+}
 
 export function KestCalculator() {
   const [dividends, setDividends] = useState("");
@@ -9,32 +15,21 @@ export function KestCalculator() {
   const [age, setAge] = useState("");
   const [foreignTax, setForeignTax] = useState("");
 
-  const dividendsNum = parseFloat(dividends) || 0;
-  const gainsNum = parseFloat(gains) || 0;
-  const lossesNum = parseFloat(losses) || 0;
-  const ageNum = parseFloat(age) || 0;
-  const foreignTaxNum = parseFloat(foreignTax) || 0;
+  const [uniformForeignDividends, setUniformForeignDividends] = useState(false);
+  const [treatyRate, setTreatyRate] = useState("");
+  const foreignTaxNum = amount(foreignTax);
+  const hasForeignTax = foreignTaxNum > 0;
 
-  // Loss netting per §27 Abs 8 EStG:
-  // Realised losses can offset: realised gains, dividends, and AgE (all in same bucket "Einkünfte aus Kapitalvermögen")
-  // Losses cannot create a negative result (no carry-forward for private investors)
-  const grossIncome = gainsNum + dividendsNum + ageNum;
-  const taxableBase = Math.max(0, grossIncome - lossesNum);
-
-  // KESt at 27.5%
-  const kestGross = taxableBase * 0.275;
-
-  // Foreign tax credit: capped at the lower of (a) actual foreign tax paid,
-  // (b) 15% of the gross dividends (standard DBA treaty rate), and (c) the Austrian KESt on those dividends
-  const treatyCap = dividendsNum * 0.15;
-  const austrianTaxOnDividends = Math.min(dividendsNum, taxableBase) * 0.275;
-  const foreignCredit = Math.min(foreignTaxNum, treatyCap, austrianTaxOnDividends, kestGross);
-
-  // Net KESt due
-  const netKest = Math.max(0, kestGross - foreignCredit);
-
-  // Effective rate on gross income (before losses)
-  const effectiveRate = grossIncome > 0 ? (netKest / grossIncome) * 100 : 0;
+  const { grossIncome, taxableBase, grossKest, foreignCredit, netKest } = estimateKest({
+    dividends: amount(dividends),
+    gains: amount(gains),
+    losses: amount(losses),
+    deemedDistributions: amount(age),
+    foreignTax: foreignTaxNum,
+    uniformForeignDividends,
+    treatyRatePercent: treatyRate.trim() ? Number(treatyRate) : null,
+  });
+  const effectiveRate = netKest !== null && grossIncome > 0 ? (netKest / grossIncome) * 100 : 0;
 
   const fmt = (n: number) =>
     n.toLocaleString("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -78,8 +73,34 @@ export function KestCalculator() {
           value={foreignTax}
           onChange={setForeignTax}
           placeholder="e.g. 180"
-          info="Withholding tax deducted abroad on dividends (e.g. 15% US withholding tax with W-8BEN). Can be credited against Austrian KESt up to the treaty cap (usually 15%). Found in your broker report under 'Withholding Tax'."
+          info="Foreign tax actually withheld on the dividends entered above. This calculator does not model tax already credited in Austria or withholding on other income."
         />
+        {hasForeignTax && (
+          <fieldset className="space-y-3 border border-border p-3">
+            <legend className="px-1 text-sm font-medium">Foreign withholding details</legend>
+            <label className="flex items-start gap-2 text-sm leading-relaxed">
+              <input
+                type="checkbox"
+                checked={uniformForeignDividends}
+                onChange={(e) => setUniformForeignDividends(e.target.checked)}
+                className="mt-1"
+              />
+              All dividends entered come from the same foreign country and share the same
+              withholding rate and treaty cap. The tax has not already been credited in Austria.
+            </label>
+            {uniformForeignDividends && (
+              <InputField
+                label="Treaty credit cap (%)"
+                value={treatyRate}
+                onChange={setTreatyRate}
+                placeholder="e.g. 15"
+                unit="%"
+                max={100}
+                info="Enter the tax treaty cap that applies to these dividends. Leave it blank if you do not know it."
+              />
+            )}
+          </fieldset>
+        )}
       </div>
 
       {/* Results */}
@@ -93,26 +114,35 @@ export function KestCalculator() {
         />
         <ResultRow
           label="KESt gross (27.5%)"
-          value={`€ ${fmt(kestGross)}`}
-          info="The Austrian capital gains tax: a flat 27.5% on all income from capital assets (§27a EStG)."
+          value={`€ ${fmt(grossKest)}`}
+          info="The calculator estimates Austrian tax on the income covered here at 27.5%, before foreign tax credits or Austrian tax already paid."
         />
-        <ResultRow
-          label="Foreign tax credit"
-          value={`− € ${fmt(foreignCredit)}`}
-          info="Creditable foreign withholding tax, capped at the treaty rate (15% of gross dividends) and the Austrian tax attributable to those dividends."
-        />
-        <div className="border-t border-background/20 pt-4 mt-4">
-          <ResultRow label="Net KESt due" value={`€ ${fmt(netKest)}`} highlight />
-        </div>
-        <ResultRow
-          label="Effective tax rate"
-          value={`${fmt(effectiveRate)} %`}
-          info="Actual tax burden relative to your total gross capital income (before losses). Can be below 27.5% due to loss netting or foreign tax credit."
-        />
+        {netKest === null || foreignCredit === null ? (
+          <p role="status" className="border-t border-background/20 pt-4 text-sm leading-relaxed">
+            These inputs are not enough to estimate the foreign tax credit reliably. Different
+            withholding rates, or losses combined with other income, need a separate calculation.
+            The Austrian tax above is shown before any credit.
+          </p>
+        ) : (
+          <>
+            <ResultRow
+              label="Foreign tax credit (estimated)"
+              value={`− € ${fmt(foreignCredit)}`}
+              info="Limited by actual withholding attributable to the dividends remaining after losses, the treaty cap entered, and the Austrian tax on those dividends."
+            />
+            <div className="border-t border-background/20 pt-4 mt-4">
+              <ResultRow label="Net Austrian tax (estimated)" value={`€ ${fmt(netKest)}`} highlight />
+            </div>
+            <ResultRow
+              label="Effective tax rate (estimated)"
+              value={`${fmt(effectiveRate)} %`}
+              info="Estimated Austrian tax after credit as a percentage of gross capital income before losses."
+            />
+          </>
+        )}
 
         <div className="mt-6 pt-4 border-t border-background/20 text-xs opacity-70 space-y-1">
           <p>Loss netting per §27 Abs 8 EStG applied.</p>
-          <p>Foreign tax credit capped at treaty rate (15%).</p>
           <p>Simplified calculation — not tax advice.</p>
         </div>
       </div>
@@ -150,23 +180,32 @@ function InputField({
   onChange,
   placeholder,
   info,
+  unit = "€",
+  max,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   placeholder: string;
   info?: string;
+  unit?: string;
+  max?: number;
 }) {
+  const id = useId();
   return (
     <div>
-      <label className="block text-xs text-muted-foreground uppercase tracking-wider mb-1.5">
-        {label}
+      <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1.5">
+        <label htmlFor={id}>{label}</label>
         {info && <InfoTooltip text={info} />}
-      </label>
+      </div>
       <div className="relative">
         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">€</span>
         <input
+          id={id}
           type="number"
+          min={0}
+          max={max}
+          step="any"
           inputMode="decimal"
           value={value}
           onChange={(e) => onChange(e.target.value)}

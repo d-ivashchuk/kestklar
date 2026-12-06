@@ -13,7 +13,7 @@ const tools = [
     slug: "kest-calculator",
     title: "KESt Calculator Austria",
     description:
-      "Calculate your capital gains tax on dividends, realised gains, and deemed distributions (AgE) — including loss netting and foreign withholding tax credit.",
+      "Calculate your capital gains tax on dividends, realised gains, and deemed distributions (AgE) — including loss netting and an estimated foreign tax credit in simple cases.",
     keyword: "KESt · 27.5% · Loss Netting",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
