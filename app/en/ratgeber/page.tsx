@@ -50,11 +50,11 @@ const articles = [
   },
   {
     slug: "scalable-capital-austria-tax",
-    title: "Scalable Capital Austria Tax: 2025 Status",
+    title: "Scalable Capital Austria Tax 2026: Withholding and the Switch",
     tags: ["Scalable", "Baader", "E1kv"],
     readTime: "10 min read",
     summary:
-      "Full banking license, depot migration away from Baader, KPMG tax report: what changed in 2025 and what you must enter in the E1kv.",
+      "When Austrian withholding starts, which documents cover each period and when to notify the tax office about a securities transfer.",
   },
   {
     slug: "austrian-loss-netting",

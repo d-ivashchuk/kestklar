@@ -96,8 +96,8 @@ export const brokers: Broker[] = [
     pdfName: { de: "Österreichischer Steuerreport (PDF)", en: "Austrian tax report (PDF)" },
     transactions: 24,
     description: {
-      de: "Scalable Capital ist ein deutscher Neo-Broker mit starkem Wachstum in Österreich. Nach aktuellem öffentlich kommuniziertem Stand führt Scalable für österreichische Kund:innen keine österreichische KeSt ab — diese Kapitalerträge müssen daher selbst in der E1kv deklariert werden.",
-      en: "Scalable Capital is a German neo-broker growing fast in Austria. Based on its currently public Austrian tax status, Scalable does not withhold Austrian KeSt for Austrian customers — this investment income must therefore be declared in the E1kv.",
+      de: "Scalable führt für Depots seiner österreichischen Niederlassung seit 8. Oktober 2026 KESt ab. Für bestehende Depots zählt der individuelle Umstellungstermin. Der KPMG-Report betrifft den Zeitraum ohne österreichischen KESt-Abzug.",
+      en: "Scalable began withholding Austrian KESt for its Austrian branch on 8 October 2026. Existing accounts switch on individual dates. The KPMG report covers the period before Austrian withholding.",
     },
     metaTitle: {
       de: "KeSt berechnen mit Scalable Capital — KestKlar",
@@ -109,13 +109,13 @@ export const brokers: Broker[] = [
     },
     keyFacts: {
       de: [
-        "PDF: österreichischen Steuerreport im Scalable Portal herunterladen, sobald er für dein Steuerjahr verfügbar ist",
+        "Für ein Umstellungsjahr: KPMG-Report für die Zeit davor und KESt-Unterlagen für die Zeit danach getrennt aufbewahren",
         "Alle Dividenden, ETF-Ausschüttungen und realisierten Kursgewinne werden erkannt",
         "Ausschüttungsgleiche Erträge für thesaurierende ETFs werden via ÖEKB abgerufen",
         "Verlustausgleich mit Trade Republic, IBKR und anderen nicht-steuereinfachen Brokern inklusive",
       ],
       en: [
-        "PDF: download your Austrian tax report from the Scalable portal once it is available for your tax year",
+        "In a switch year, keep the pre-switch KPMG report separate from the post-switch Austrian withholding documents",
         "All dividends, ETF distributions, and realized capital gains are recognized",
         "Deemed distributions for accumulating ETFs are fetched via ÖEKB",
         "Cross-broker loss netting with Trade Republic, IBKR, and other non-withholding brokers included",

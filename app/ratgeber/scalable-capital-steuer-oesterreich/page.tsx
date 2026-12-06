@@ -3,9 +3,9 @@ import Link from "next/link";
 import { JsonLdArticle, JsonLdBreadcrumb } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Scalable Capital Steuer Österreich 2025: Was sich geändert hat — KestKlar",
+  title: "Scalable Capital Steuer Österreich 2026: KESt und Depotwechsel — KestKlar",
   description:
-    "Vollbank-Lizenz, Depotmigration weg von Baader, Steuerreport von KPMG: Scalable Capital ist (noch) nicht steuereinfach in Österreich. Vollständige Anleitung für E1kv 2024 und 2025 mit allen rechtlichen Quellen.",
+    "Scalable führt für Depots seiner österreichischen Niederlassung KESt ab. So prüfst du den Umstellungszeitpunkt, die Steuerunterlagen und die Meldung beim Wertpapierübertrag.",
   alternates: {
     canonical: "https://kestklar.at/ratgeber/scalable-capital-steuer-oesterreich",
     languages: { en: "https://kestklar.at/en/ratgeber/scalable-capital-austria-tax" },
@@ -16,10 +16,11 @@ export default function ScalableSteuerPage() {
   return (
     <main className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
       <JsonLdArticle
-        headline="Scalable Capital Steuer Österreich 2025"
-        description="Status, Steuerreport, Depotmigration und E1kv-Anleitung für österreichische Scalable-Capital-Nutzer."
+        headline="Scalable Capital Steuer Österreich 2026: KESt und Depotwechsel"
+        description="Scalable führt für Depots seiner österreichischen Niederlassung KESt ab. So prüfst du den Umstellungszeitpunkt, die Steuerunterlagen und die Meldung beim Wertpapierübertrag."
         url="https://kestklar.at/ratgeber/scalable-capital-steuer-oesterreich"
         datePublished="2026-05-03"
+        dateModified="2026-12-06"
         inLanguage="de"
       />
       <JsonLdBreadcrumb
@@ -41,25 +42,22 @@ export default function ScalableSteuerPage() {
             Scalable · KeSt · E1kv · Österreich · 10 min Lesezeit
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl text-foreground leading-tight mb-5">
-            Scalable Capital Steuer Österreich: Status 2025
+            Scalable Capital Steuer Österreich 2026: KESt und Depotwechsel
           </h1>
           <p className="text-base text-muted-foreground leading-relaxed">
-            Scalable Capital ist <strong className="text-foreground">noch nicht steuereinfach</strong> in Österreich — auch nach Vollbank-Lizenz im September&nbsp;2025 und der Depotmigration weg von Baader Bank im Dezember&nbsp;2025. Du musst weiterhin selbst über E1kv erklären. Diese Anleitung zeigt, was du tun musst, was sich geändert hat, und was beim Depotübertrag besonders zu beachten ist.
+            Seit 8. Oktober 2026 bietet Scalable Capital den automatischen österreichischen KESt-Abzug über seine österreichische Niederlassung an. Für bestehende Depots der deutschen Niederlassung zählt der persönliche Umstellungstermin, nicht der Starttermin.
           </p>
         </header>
 
         <div className="space-y-10 text-sm text-muted-foreground leading-relaxed">
 
-          <Section title="Aktueller Status (Mai 2026)">
-            <p>
-              Scalable Capital führt für österreichische Kund:innen <strong className="text-foreground">keine österreichische KeSt automatisch ab</strong>. Es bleibt damit ein nicht-steuereinfacher Broker. Das gilt für alle Produkte: Free Broker, Prime+ Broker, Crypto-ETPs und Vermögensverwaltung.
-            </p>
-            <p>
-              Scalable selbst formuliert es so: &bdquo;Wir arbeiten an einer steuereinfachen Lösung für Österreich.&ldquo; Ein verbindlicher Termin existiert nicht. Quelle:{" "}
-              <a href="https://help.scalable.capital/de-AT/steuern-de12f868/gibt-es-konkrete-pl%C3%A4ne-in-%C3%B6sterreich-ein-steuereinfache-38bb85e2" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
-                Scalable Help Center &mdash; Pläne Österreich
-              </a>
-            </p>
+          <Section title="Welcher Fall gilt für dein Depot?">
+            <ul className="list-disc pl-4 space-y-2">
+              <li><strong className="text-foreground">Ab 8. Oktober 2026 bei der österreichischen Niederlassung eröffnet:</strong> Scalable behält die österreichische KESt für die erfassten Erträge von Anfang an ein.</li>
+              <li><strong className="text-foreground">Bestandsdepot umgestellt:</strong> Der KESt-Abzug beginnt mit deiner persönlichen Umstellung. Scalable kündigt einen abschließenden KPMG-Report für die Zeit davor und österreichische KESt-Unterlagen für die Zeit danach an. Prüfe, welchen Zeitraum der jeweilige Beleg abdeckt.</li>
+              <li><strong className="text-foreground">Noch bei der deutschen Niederlassung:</strong> Scalable führt für dieses Depot noch keine österreichische KESt ab. Prüfe die Erklärungspflicht für diesen Zeitraum anhand des KPMG-Reports und deiner Abrechnungen.</li>
+            </ul>
+            <p><a href="https://at.scalable.capital/steuereinfach" className="text-foreground underline underline-offset-2">Scalable: Österreichische Niederlassung</a>{" · "}<a href="https://help.scalable.capital/de-AT/%C3%B6sterreichische-niederlassung-b3c72f00/steuern-d172b458/%C3%BCbernimmt-scalable-capital-nach-der-umstellung-die-steue-ca3ed71a" className="text-foreground underline underline-offset-2">Scalable: Steuerabwicklung im Umstellungsjahr</a></p>
           </Section>
 
           <Section title="Was sich 2025 verändert hat (Timeline)">
@@ -70,7 +68,7 @@ export default function ScalableSteuerPage() {
                 { date: "6.&ndash;7. Dez 2025", event: "Tatsächliches Migrations-Wochenende. Sämtliche Bestände werden auf die neue Stelle übertragen." },
                 { date: "9. Dez 2025", event: "Letzte Frist zur Mitteilung des Depotübertrags via FinanzOnline (§94 Z 7 EStG, Ein-Monats-Regel). Bei Versäumnis: fiktive Veräußerung." },
                 { date: "Mitte Jan 2026", event: "Eintragung der Scalable Capital Bank GmbH Zweigniederlassung Österreich (Wieden, 1040 Wien)." },
-                { date: "Stand Mai 2026", event: "Trotz Zweigniederlassung wurde der KeSt-Abzug noch nicht aktiviert. Selbstdeklaration weiterhin Pflicht." },
+                { date: "8. Okt. 2026", event: "KESt-Abzug startet für die österreichische Niederlassung. Bestandsdepots wechseln zu individuellen Terminen." },
               ].map((row) => (
                 <div key={row.date} className="p-4 grid grid-cols-3 gap-3">
                   <p className="text-xs font-mono font-medium text-foreground">{row.date}</p>
@@ -85,23 +83,9 @@ export default function ScalableSteuerPage() {
             </p>
           </Section>
 
-          <Section title="Wichtig: Depotübertrag und §94 Z 7 EStG">
-            <p>
-              Der Übertrag von Baader Bank zu Scalable Capital Bank am 6./7. Dezember 2025 ist ein Depotwechsel zwischen unterschiedlichen depotführenden Stellen. Damit das Finanzamt diesen Vorgang <strong className="text-foreground">nicht als fiktive Veräußerung</strong> mit 27,5% wertet, muss eine{" "}
-              <strong className="text-foreground">Mitteilung über den Depotübertrag</strong> binnen einem Monat nach Übertrag via FinanzOnline eingereicht werden.
-            </p>
-            <p>
-              Pfad in FinanzOnline: <em>Sonstige Anbringen &rarr; Mitteilung zum Depotübertrag (§27 Abs 6 Z 2 EStG)</em>. Frist im konkreten Fall: <strong className="text-foreground">9. Jänner 2026</strong>. Wer das versäumt hat, muss in der E1kv 2025 den Marktwert der Bestände am Übertragstag als Erlös ansetzen (KZ&nbsp;994).
-            </p>
-            <p>
-              Rechtsgrundlage:{" "}
-              <a href="https://www.jusline.at/gesetz/estg/paragraf/27" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
-                §27 Abs 6 Z 2 EStG
-              </a>{" sowie "}
-              <a href="https://www.jusline.at/gesetz/estg/paragraf/94" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
-                §94 Z 7 EStG
-              </a>
-            </p>
+          <Section title="Wechsel 2026: Wertpapierübertrag und Meldung">
+            <p>Scalable weist darauf hin, dass ein Wertpapierübertrag zur österreichischen Niederlassung in FinanzOnline unter Angabe der übertragenen Wertpapiere und steuerlichen Anschaffungskosten gemeldet werden soll. Ein reiner Guthabenübertrag ist kein Wertpapierübertrag. Für einen einschlägigen Übertrag von einer ausländischen depotführenden Stelle auf dein eigenes Depot bei einer anderen depotführenden Stelle sieht §27 Abs. 6 Z 2 EStG eine Meldung innerhalb eines Monats ab dem tatsächlichen Übertrag vor. Prüfe das Abschlussdatum und die Belege im Postfach, nicht das Datum der Einladung.</p>
+            <p><a href="https://help.scalable.capital/de-AT/%C3%B6sterreichische-niederlassung-b3c72f00/steuern-d172b458/muss-ich-den-%C3%BCbertrag-%C3%BCber-finanzonline-melden-f443517a" className="text-foreground underline underline-offset-2">Scalable: Meldung in FinanzOnline</a>{" · "}<a href="https://ris.bka.gv.at/eli/bgbl/1988/400/P27/NOR40278425" className="text-foreground underline underline-offset-2">§27 EStG im RIS</a></p>
           </Section>
 
           <Section title="Der KPMG-Steuerreport: was er ist und was nicht">
@@ -112,7 +96,7 @@ export default function ScalableSteuerPage() {
               <strong className="text-foreground">Was er kann:</strong> Beträge sind nach österreichischem Recht aufbereitet, mit gleitendem Durchschnittspreis (§27a Abs 4 Z 3 EStG), in EUR umgerechnet, AgE-Korrektur der Anschaffungskosten enthalten, Mapping zu E1kv-Kennzahlen ist klar.
             </p>
             <p>
-              <strong className="text-foreground">Was er nicht ist:</strong> Keine Jahressteuerbescheinigung im Sinne des §96 EStG (es wird ja keine KeSt abgeführt). Es ist ein freiwilliger Service ohne Gewähr. Korrekturen an den OeKB-Daten musst du ggf. selbst nachverfolgen. Quelle:{" "}
+              <strong className="text-foreground">Was er nicht ist:</strong> Kein Nachweis dafür, dass für den im KPMG-Report erfassten Zeitraum österreichische KESt abgeführt wurde. Es ist ein freiwilliger Service ohne Gewähr. Korrekturen an den OeKB-Daten musst du ggf. selbst nachverfolgen. Quelle:{" "}
               <a href="https://help.scalable.capital/de-AT/steuern-de12f868/bietet-scalable-capital-einen-steuerbericht-an-e0993ae8" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
                 Scalable Help &mdash; Steuerbericht
               </a>
@@ -123,12 +107,7 @@ export default function ScalableSteuerPage() {
           </Section>
 
           <Section title="Kapitalerträge: Was wann besteuert wird">
-            <p>
-              Nach{" "}
-              <a href="https://www.jusline.at/gesetz/estg/paragraf/27a" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
-                §27a EStG 1988
-              </a>{" "}gilt für sämtliche Einkünfte aus Kapitalvermögen der Sondersteuersatz <strong className="text-foreground">27,5%</strong>. Da Scalable nicht inländisch abzugsverpflichtet ist (§93 Abs 2 Z 2 EStG), werden Gewinne, Dividenden, Zinsen und ausschüttungsgleiche Erträge im Wege der Veranlagung erklärt.
-            </p>
+            <p>Die Besteuerung hängt von der Ertragsart und vom tatsächlichen österreichischen KESt-Abzug ab. Für die meisten Wertpapierveräußerungsgewinne gilt etwa der Sondersteuersatz von 27,5 %, für Zinsen aus Bankeinlagen grundsätzlich 25 %. Übernimm die Zeit nach der Umstellung nicht einfach in die Summe vor der Umstellung.</p>
           </Section>
 
           <Section title="Crypto-ETPs &ne; Kryptowährungen — wichtige Unterscheidung">
@@ -183,27 +162,18 @@ export default function ScalableSteuerPage() {
             </div>
             <p className="text-xs mt-2">
               Maßgeblich ist immer das aktuelle Jahres-Formular:{" "}
-              <a href="https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfs/2024/E1kv.pdf" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
-                BMF E1kv 2024 (PDF)
+              <a href="https://service.bmf.gv.at/service/anwend/formulare/show_det.asp?MIdVal=46800" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
+                BMF: E1kv 2025
               </a>
             </p>
           </Section>
 
-          <Section title="Steuerjahr 2025: Sonderfall &bdquo;Split Year&rdquo;">
-            <p>
-              Für 2025 ist Scalable durchgehend nicht steuereinfach. <em>Plus</em> der Depotübertrag im Dezember 2025: Hier wird&apos;s heikel.
-            </p>
-            <ul className="list-disc pl-4 space-y-2">
-              <li><strong className="text-foreground">Mit fristgerechter Mitteilung an FinanzOnline (bis 9.1.2026):</strong> Anschaffungskosten werden auf das neue Depot übertragen, kein steuerlicher Vorgang.</li>
-              <li><strong className="text-foreground">Ohne fristgerechte Mitteilung:</strong> Marktwert am Übertragstag gilt als Erlös &rarr; KZ 994 mit fiktivem Gewinn (Marktwert minus AK), 27,5% ESt fällig.</li>
-              <li><strong className="text-foreground">Falls Scalable 2026 KeSt-Abzug aktiviert:</strong> du wirst ein Jahr mit zwei Regimes haben (Selbstdeklaration für Q1, automatisch für Q2&ndash;Q4). Genauso wie Trade Republic Österreich nach Aktivierung im April 2025.</li>
-            </ul>
+          <Section title="Rückblick 2025: der frühere Baader-Übertrag">
+            <p>Prüfe dein tatsächliches Übertragsdatum und die damals geltenden Unterlagen. Der Wechsel weg von Baader war nicht die Umstellung auf die österreichische Niederlassung im Jahr 2026. Wenn eine frühere Meldung verspätet war oder fehlt, lass den Einzelfall prüfen, bevor du die Erklärung änderst.</p>
           </Section>
 
           <Section title="Verlustausgleich bei Scalable">
-            <p>
-              Da keine inländische depotführende Stelle agiert, kann Scalable <strong className="text-foreground">keinen automatischen Verlustausgleich</strong> nach §93 Abs 6 EStG durchführen. Du machst ihn selbst über E1kv. Verluste innerhalb des 27,5%-Buckets sind broker-übergreifend mit Gewinnen verrechenbar — z.B. IBKR-Gewinne mit Scalable-Verlusten.
-            </p>
+            <p>Halte den Verlustausgleich und die KESt der österreichischen Niederlassung vom Zeitraum vor der Umstellung und anderen Depots getrennt. Ein depotübergreifender Verlustausgleich erfolgt, soweit zulässig, über die Veranlagung.</p>
             <p>
               Details:{" "}
               <Link href="/ratgeber/verlustausgleich-oesterreich" className="text-foreground underline underline-offset-2">
@@ -215,7 +185,7 @@ export default function ScalableSteuerPage() {
           <Section title="Häufige Fehler bei Scalable-Nutzern">
             <ol className="list-decimal pl-4 space-y-2">
               <li><strong className="text-foreground">Deutsche Erträgnisaufstellung verwendet:</strong> FIFO-basiert und mit Vorabpauschale-Logik &mdash; in Österreich nicht anwendbar. Nur den KPMG-Steuerreport Österreich nutzen.</li>
-              <li><strong className="text-foreground">Depotübertragsmeldung versäumt:</strong> 1-Monats-Frist nach Migration. Sonst fiktive Veräußerung mit 27,5%.</li>
+              <li>Verspätete oder fehlende Übertragsmeldung: Maßgeblich ist der tatsächliche Übertrag. Lass die steuerliche Behandlung prüfen, wenn die Frist verstrichen ist.</li>
               <li><strong className="text-foreground">Crypto-ETPs als Krypto deklariert:</strong> Gehören in §27 Abs 3 (Aktien-Bucket), nicht in §27b.</li>
               <li><strong className="text-foreground">Vorabpauschale eingetragen:</strong> Gibt es in Österreich nicht. Nicht aus dem deutschen Konzept ableiten.</li>
               <li><strong className="text-foreground">AgE bei thesaurierenden Sparplan-ETFs vergessen:</strong> KPMG-Report enthält sie, aber wer den Report nicht nutzt, übersieht sie meist.</li>
@@ -242,7 +212,7 @@ export default function ScalableSteuerPage() {
               <li><a href="https://www.jusline.at/gesetz/estg/paragraf/93" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">§93 EStG</a> &mdash; KeSt-Abzugspflicht inländischer Stellen</li>
               <li><a href="https://www.jusline.at/gesetz/invfg_2011/paragraf/186" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">§186 InvFG 2011</a> &mdash; AgE und Pauschalbesteuerung</li>
               <li><a href="https://www.bmf.gv.at/themen/steuern/sparen-veranlagen/besteuerung-kapitalertraege-inland.html" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">BMF: Besteuerung Kapitalerträge</a></li>
-              <li><a href="https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfs/2024/E1kv.pdf" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">BMF E1kv 2024 (PDF)</a></li>
+              <li><a href="https://service.bmf.gv.at/service/anwend/formulare/show_det.asp?MIdVal=46800" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">BMF: E1kv 2025</a></li>
               <li><a href="https://my.oekb.at/kapitalmarkt-services/fonds-info/sd/af/f" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">OeKB Fonds-Info / Meldefonds</a></li>
               <li><a href="https://help.scalable.capital/steuern-de12f868" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">Scalable Help Center &mdash; Steuern</a></li>
               <li><a href="https://at.scalable.capital/steuerleicht" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">Scalable Steuerleicht-Landingpage Österreich</a></li>

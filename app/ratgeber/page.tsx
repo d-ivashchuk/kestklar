@@ -50,9 +50,9 @@ const articles = [
   },
   {
     slug: "scalable-capital-steuer-oesterreich",
-    title: "Scalable Capital Steuer Österreich: Status 2025",
+    title: "Scalable Capital Steuer Österreich 2026: KESt und Depotwechsel",
     description:
-      "Vollbank-Lizenz, Depotmigration weg von Baader Bank, KPMG-Steuerreport: was sich 2025 geändert hat und was du in der E1kv eintragen musst.",
+      "Ab wann KESt einbehalten wird, welche Unterlagen vor und nach der Umstellung gelten und wann du einen Depotübertrag melden solltest.",
     keyword: "Scalable · Baader · E1kv",
     readTime: "10 min",
   },

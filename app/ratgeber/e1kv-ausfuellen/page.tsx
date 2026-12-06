@@ -44,7 +44,7 @@ export default function E1kvPage() {
             E1kv ausfüllen: Schritt-für-Schritt-Anleitung für Anleger
           </h1>
           <p className="text-base text-muted-foreground leading-relaxed">
-            Die Beilage E1kv ist das österreichische Formular für Kapitalerträge, die nicht automatisch versteuert wurden. Wer bei einem nicht-steuereinfachen Broker wie Interactive Brokers oder Scalable Capital investiert, muss sie jedes Jahr ausfüllen. Diese Anleitung erklärt was wo hinkommt.
+            Die Beilage E1kv ist das österreichische Formular für Kapitalerträge, die nicht automatisch versteuert wurden. Wer über ein Depot ohne österreichischen KESt-Abzug investiert, prüft anhand seiner Erträge, ob eine Veranlagung erforderlich ist. Diese Anleitung erklärt was wo hinkommt.
           </p>
         </header>
 
@@ -55,7 +55,7 @@ export default function E1kvPage() {
               Die <strong className="text-foreground">E1kv</strong> (Beilage zur Einkommensteuererklärung für Einkünfte aus Kapitalvermögen) ist ein Zusatzformular zur österreichischen Einkommensteuererklärung. Du brauchst sie, wenn du Kapitalerträge aus Quellen erzielt hast, für die keine österreichische Kapitalertragsteuer (KeSt) automatisch einbehalten wurde.
             </p>
             <p>
-              Das betrifft vor allem Anleger bei ausländischen Brokern wie <strong className="text-foreground">Interactive Brokers</strong>, <strong className="text-foreground">Scalable Capital</strong> oder <strong className="text-foreground">DEGIRO Deutschland</strong>. Entscheidend ist nicht der Markenname, sondern ob für dein konkretes Konto österreichische KeSt einbehalten wird.
+              Das betrifft vor allem Anleger bei ausländischen Brokern wie <strong className="text-foreground">Interactive Brokers</strong>, <Link href="/ratgeber/scalable-capital-steuer-oesterreich" className="text-foreground underline underline-offset-2">Scalable vor der Umstellung auf die österreichische Niederlassung</Link> oder <strong className="text-foreground">DEGIRO Deutschland</strong>. Entscheidend ist nicht der Markenname, sondern ob für dein konkretes Konto österreichische KeSt einbehalten wird.
             </p>
             <p>
               Hinweis: <strong className="text-foreground">Trade Republic</strong> ist seit 24. April 2025 steuereinfach in Österreich. Für das Steuerjahr 2024 und den Zeitraum vor April 2025 ist aber noch eine E1kv nötig.
