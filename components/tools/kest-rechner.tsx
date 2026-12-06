@@ -1,6 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
+import { estimateKest } from "@/lib/kest-estimate";
+
+function amount(value: string) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+}
 
 export function KestRechner() {
   const [dividends, setDividends] = useState("");
@@ -9,32 +15,21 @@ export function KestRechner() {
   const [age, setAge] = useState("");
   const [foreignTax, setForeignTax] = useState("");
 
-  const dividendsNum = parseFloat(dividends) || 0;
-  const gainsNum = parseFloat(gains) || 0;
-  const lossesNum = parseFloat(losses) || 0;
-  const ageNum = parseFloat(age) || 0;
-  const foreignTaxNum = parseFloat(foreignTax) || 0;
+  const [uniformForeignDividends, setUniformForeignDividends] = useState(false);
+  const [treatyRate, setTreatyRate] = useState("");
+  const foreignTaxNum = amount(foreignTax);
+  const hasForeignTax = foreignTaxNum > 0;
 
-  // Loss netting per §27 Abs 8 EStG:
-  // Realised losses can offset: realised gains, dividends, and AgE (all in same bucket "Einkünfte aus Kapitalvermögen")
-  // Losses cannot create a negative result (no carry-forward for private investors)
-  const grossIncome = gainsNum + dividendsNum + ageNum;
-  const taxableBase = Math.max(0, grossIncome - lossesNum);
-
-  // KESt at 27.5%
-  const kestGross = taxableBase * 0.275;
-
-  // Foreign tax credit: capped at the lower of (a) actual foreign tax paid,
-  // (b) 15% of the gross dividends (standard DBA treaty rate), and (c) the Austrian KESt on those dividends
-  const treatyCap = dividendsNum * 0.15;
-  const austrianTaxOnDividends = Math.min(dividendsNum, taxableBase) * 0.275;
-  const foreignCredit = Math.min(foreignTaxNum, treatyCap, austrianTaxOnDividends, kestGross);
-
-  // Net KESt due
-  const netKest = Math.max(0, kestGross - foreignCredit);
-
-  // Effective rate on gross income (before losses)
-  const effectiveRate = grossIncome > 0 ? (netKest / grossIncome) * 100 : 0;
+  const { grossIncome, taxableBase, grossKest, foreignCredit, netKest } = estimateKest({
+    dividends: amount(dividends),
+    gains: amount(gains),
+    losses: amount(losses),
+    deemedDistributions: amount(age),
+    foreignTax: foreignTaxNum,
+    uniformForeignDividends,
+    treatyRatePercent: treatyRate.trim() ? Number(treatyRate) : null,
+  });
+  const effectiveRate = netKest !== null && grossIncome > 0 ? (netKest / grossIncome) * 100 : 0;
 
   const fmt = (n: number) =>
     n.toLocaleString("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -78,8 +73,35 @@ export function KestRechner() {
           value={foreignTax}
           onChange={setForeignTax}
           placeholder="z.B. 180"
-          info="Im Ausland einbehaltene Quellensteuer auf Dividenden (z.B. 15% US-Quellensteuer bei W-8BEN). Kann bis zum DBA-Höchstsatz (meist 15%) auf die österreichische KESt angerechnet werden. Findest du im Broker-Report unter 'Withholding Tax'."
+          info="Tatsächlich einbehaltene ausländische Quellensteuer auf die eingegebenen Dividenden. Bereits in Österreich angerechnete Steuer sowie Quellensteuer auf andere Erträge sind mit diesem Rechner nicht abbildbar."
         />
+        {hasForeignTax && (
+          <fieldset className="space-y-3 border border-border p-3">
+            <legend className="px-1 text-sm font-medium">Angaben zur Quellensteuer</legend>
+            <label className="flex items-start gap-2 text-sm leading-relaxed">
+              <input
+                type="checkbox"
+                checked={uniformForeignDividends}
+                onChange={(e) => setUniformForeignDividends(e.target.checked)}
+                className="mt-1"
+              />
+              Alle eingegebenen Dividenden stammen aus demselben ausländischen Staat und haben denselben
+              Quellensteuersatz und Anrechnungshöchstsatz. Die Steuer wurde noch nicht in
+              Österreich angerechnet.
+            </label>
+            {uniformForeignDividends && (
+              <InputField
+                label="Anrechnungshöchstsatz laut DBA (%)"
+                value={treatyRate}
+                onChange={setTreatyRate}
+                placeholder="z.B. 15"
+                unit="%"
+                max={100}
+                info="Trage nur den für diese Dividenden geltenden Höchstsatz laut Doppelbesteuerungsabkommen (DBA) ein. Lass das Feld frei, wenn du ihn nicht kennst."
+              />
+            )}
+          </fieldset>
+        )}
       </div>
 
       {/* Results */}
@@ -93,26 +115,35 @@ export function KestRechner() {
         />
         <ResultRow
           label="KESt brutto (27,5%)"
-          value={`€ ${fmt(kestGross)}`}
-          info="Die österreichische Kapitalertragsteuer: pauschal 27,5% auf alle Einkünfte aus Kapitalvermögen (§27a EStG)."
+          value={`€ ${fmt(grossKest)}`}
+          info="Für die hier berücksichtigten Erträge schätzt der Rechner die österreichische Steuer mit 27,5%, vor Anrechnung ausländischer Quellensteuer oder bereits gezahlter österreichischer KESt."
         />
-        <ResultRow
-          label="Quellensteuer-Anrechnung"
-          value={`− € ${fmt(foreignCredit)}`}
-          info="Anrechenbare ausländische Quellensteuer, gedeckelt mit dem DBA-Höchstsatz (15% der Brutto-Dividenden) und der österreichischen Steuer auf diese Dividenden."
-        />
-        <div className="border-t border-background/20 pt-4 mt-4">
-          <ResultRow label="KESt netto fällig" value={`€ ${fmt(netKest)}`} highlight />
-        </div>
-        <ResultRow
-          label="Effektiver Steuersatz"
-          value={`${fmt(effectiveRate)} %`}
-          info="Tatsächliche Steuerbelastung bezogen auf deine gesamten Brutto-Kapitalerträge (vor Verlusten). Kann unter 27,5% liegen durch Verlustausgleich oder Quellensteuer-Anrechnung."
-        />
+        {netKest === null || foreignCredit === null ? (
+          <p role="status" className="border-t border-background/20 pt-4 text-sm leading-relaxed">
+            Die Quellensteuer-Anrechnung lässt sich mit diesen Angaben nicht verlässlich schätzen.
+            Bei mehreren Quellensteuersätzen oder bei Verlusten und weiteren Erträgen ist eine
+            getrennte Berechnung nötig. Oben siehst du die österreichische Steuer vor Anrechnung.
+          </p>
+        ) : (
+          <>
+            <ResultRow
+              label="Quellensteuer-Anrechnung (geschätzt)"
+              value={`− € ${fmt(foreignCredit)}`}
+              info="Begrenzt durch die gezahlte Quellensteuer auf die nach dem Verlustausgleich verbleibenden Dividenden, den eingegebenen DBA-Höchstsatz und die österreichische Steuer auf diese Dividenden."
+            />
+            <div className="border-t border-background/20 pt-4 mt-4">
+              <ResultRow label="KESt netto (geschätzt)" value={`€ ${fmt(netKest)}`} highlight />
+            </div>
+            <ResultRow
+              label="Effektiver Steuersatz (geschätzt)"
+              value={`${fmt(effectiveRate)} %`}
+              info="Geschätzte österreichische Steuer nach Anrechnung, bezogen auf die Brutto-Kapitalerträge vor dem Verlustausgleich."
+            />
+          </>
+        )}
 
         <div className="mt-6 pt-4 border-t border-background/20 text-xs opacity-70 space-y-1">
           <p>Verlustausgleich nach §27 Abs 8 EStG angewandt.</p>
-          <p>Quellensteuer-Anrechnung gedeckelt mit DBA-Höchstsatz (15%).</p>
           <p>Vereinfachte Berechnung — keine Steuerberatung.</p>
         </div>
       </div>
@@ -150,23 +181,32 @@ function InputField({
   onChange,
   placeholder,
   info,
+  unit = "€",
+  max,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   placeholder: string;
   info?: string;
+  unit?: string;
+  max?: number;
 }) {
+  const id = useId();
   return (
     <div>
-      <label className="block text-xs text-muted-foreground uppercase tracking-wider mb-1.5">
-        {label}
+      <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1.5">
+        <label htmlFor={id}>{label}</label>
         {info && <InfoTooltip text={info} />}
-      </label>
+      </div>
       <div className="relative">
         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">€</span>
         <input
+          id={id}
           type="number"
+          min={0}
+          max={max}
+          step="any"
           inputMode="decimal"
           value={value}
           onChange={(e) => onChange(e.target.value)}
