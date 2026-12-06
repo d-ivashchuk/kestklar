@@ -3,9 +3,9 @@ import Link from "next/link";
 import { JsonLdArticle, JsonLdBreadcrumb } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Scalable Capital Austria Tax: 2025 Status — KestKlar",
+  title: "Scalable Capital Austria Tax 2026: Withholding and the Switch — KestKlar",
   description:
-    "Full banking license, depot migration away from Baader, KPMG tax report: Scalable Capital is (still) not tax-simple in Austria. Complete guide to E1kv 2024 and 2025 with all legal sources.",
+    "Scalable withholds Austrian tax for accounts on its Austrian branch. Check your activation date, which documents cover each period and whether the securities transfer must be reported.",
   alternates: {
     canonical: "https://kestklar.at/en/ratgeber/scalable-capital-austria-tax",
     languages: { de: "https://kestklar.at/ratgeber/scalable-capital-steuer-oesterreich" },
@@ -16,10 +16,11 @@ export default function ScalableEnPage() {
   return (
     <main className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
       <JsonLdArticle
-        headline="Scalable Capital Austria Tax: 2025 Status"
-        description="Status, tax report, depot migration, and E1kv guide for Austrian Scalable Capital users."
+        headline="Scalable Capital Austria Tax 2026: Withholding and the Switch"
+        description="Scalable withholds Austrian tax for accounts on its Austrian branch. Check your activation date, which documents cover each period and whether the securities transfer must be reported."
         url="https://kestklar.at/en/ratgeber/scalable-capital-austria-tax"
         datePublished="2026-05-03"
+        dateModified="2026-12-06"
         inLanguage="en"
       />
       <JsonLdBreadcrumb
@@ -41,25 +42,22 @@ export default function ScalableEnPage() {
             Scalable · KeSt · E1kv · Austria · 10 min read
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl text-foreground leading-tight mb-5">
-            Scalable Capital Austria Tax: 2025 Status
+            Scalable Capital Austria Tax 2026: Withholding and the Switch
           </h1>
           <p className="text-base text-muted-foreground leading-relaxed">
-            Scalable Capital is <strong className="text-foreground">still not tax-simple</strong> in Austria &mdash; even after the full banking license in September&nbsp;2025 and the depot migration away from Baader Bank in December&nbsp;2025. You still have to declare via E1kv. This guide shows what to do, what changed, and what to watch out for during the depot migration.
+            Scalable Capital began offering automatic Austrian KESt withholding through its Austrian branch on 8 October 2026. If you already had a German-branch account, the date your own switch took effect matters, not the launch date.
           </p>
         </header>
 
         <div className="space-y-10 text-sm text-muted-foreground leading-relaxed">
 
-          <Section title="Current status (May 2026)">
-            <p>
-              Scalable Capital does <strong className="text-foreground">not automatically remit Austrian KeSt</strong> for Austrian customers. It remains a non-tax-simple broker. This applies to all products: Free Broker, Prime+ Broker, Crypto ETPs and the wealth-management offering.
-            </p>
-            <p>
-              Scalable themselves write: &ldquo;We are working on a tax-simple solution for Austria.&rdquo; No firm date exists. Source:{" "}
-              <a href="https://help.scalable.capital/de-AT/steuern-de12f868/gibt-es-konkrete-pl%C3%A4ne-in-%C3%B6sterreich-ein-steuereinfache-38bb85e2" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
-                Scalable Help Center &mdash; Plans for Austria
-              </a>
-            </p>
+          <Section title="Which scenario applies to your account?">
+            <ul className="list-disc pl-4 space-y-2">
+              <li><strong className="text-foreground">Opened with the Austrian branch from 8 October 2026:</strong> Scalable withholds Austrian KESt on covered income from the start.</li>
+              <li><strong className="text-foreground">Switched an existing account:</strong> withholding starts when your switch takes effect. Scalable says it provides a final KPMG report for the period before the switch and Austrian withholding information for the period after it. Use both records and check the period each one covers.</li>
+              <li><strong className="text-foreground">Still with the German branch:</strong> there is no automatic Austrian KESt withholding by Scalable for that account. Check the reporting obligations for that period using the KPMG report and your statements.</li>
+            </ul>
+            <p><a href="https://at.scalable.capital/steuereinfach" className="text-foreground underline underline-offset-2">Scalable: Austrian branch</a>{" · "}<a href="https://help.scalable.capital/de-AT/%C3%B6sterreichische-niederlassung-b3c72f00/steuern-d172b458/%C3%BCbernimmt-scalable-capital-nach-der-umstellung-die-steue-ca3ed71a" className="text-foreground underline underline-offset-2">Scalable: tax treatment in the switch year</a></p>
           </Section>
 
           <Section title="What changed in 2025 (timeline)">
@@ -70,7 +68,7 @@ export default function ScalableEnPage() {
                 { date: "6&ndash;7 Dec 2025", event: "Actual migration weekend. All holdings transfer to the new depositary." },
                 { date: "9 Dec 2025", event: "Final deadline to file the depot transfer notification via FinanzOnline (§94 Z 7 EStG, one-month rule). Otherwise: deemed disposal." },
                 { date: "Mid Jan 2026", event: "Scalable Capital Bank GmbH Austrian branch registered (Wieden, 1040 Vienna)." },
-                { date: "As of May 2026", event: "Despite the Austrian branch, KeSt withholding has not been activated. Self-declaration remains mandatory." },
+                { date: "8 Oct 2026", event: "Austrian withholding starts for the Austrian branch. Existing accounts switch on individual dates." },
               ].map((row) => (
                 <div key={row.date} className="p-4 grid grid-cols-3 gap-3">
                   <p className="text-xs font-mono font-medium text-foreground">{row.date}</p>
@@ -85,23 +83,9 @@ export default function ScalableEnPage() {
             </p>
           </Section>
 
-          <Section title="Important: depot transfer and §94 Z 7 EStG">
-            <p>
-              The transfer from Baader Bank to Scalable Capital Bank on 6/7 December 2025 is a depot transfer between different depositaries. To prevent the tax authority from treating it as a <strong className="text-foreground">deemed disposal</strong> at 27.5%, a{" "}
-              <strong className="text-foreground">depot transfer notification</strong> must be filed via FinanzOnline within one month.
-            </p>
-            <p>
-              FinanzOnline path: <em>Sonstige Anbringen &rarr; Mitteilung zum Depotübertrag (§27 Abs 6 Z 2 EStG)</em>. Specific deadline: <strong className="text-foreground">9 January 2026</strong>. Anyone who missed it must report the market value of the holdings on the transfer day as proceeds in the 2025 E1kv (KZ&nbsp;994).
-            </p>
-            <p>
-              Legal basis:{" "}
-              <a href="https://www.jusline.at/gesetz/estg/paragraf/27" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
-                §27 Abs 6 Z 2 EStG
-              </a>{" and "}
-              <a href="https://www.jusline.at/gesetz/estg/paragraf/94" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
-                §94 Z 7 EStG
-              </a>
-            </p>
+          <Section title="Switching in 2026: securities transfer and notification">
+            <p>Scalable says to report a transfer of securities to its Austrian branch in FinanzOnline and include the transferred assets and their tax acquisition costs. A cash-only move is not a securities transfer. For a qualifying transfer from a foreign depositary to a different depositary into your own account, §27(6)(2) EStG provides a one-month notification period from the actual transfer. Check the completion date and paperwork in your mailbox; do not time the notification from the invitation email.</p>
+            <p><a href="https://help.scalable.capital/de-AT/%C3%B6sterreichische-niederlassung-b3c72f00/steuern-d172b458/muss-ich-den-%C3%BCbertrag-%C3%BCber-finanzonline-melden-f443517a" className="text-foreground underline underline-offset-2">Scalable: notification via FinanzOnline</a>{" · "}<a href="https://ris.bka.gv.at/eli/bgbl/1988/400/P27/NOR40278425" className="text-foreground underline underline-offset-2">Austrian Income Tax Act, §27</a></p>
           </Section>
 
           <Section title="The KPMG Steuerreport: what it is and isn't">
@@ -123,13 +107,7 @@ export default function ScalableEnPage() {
           </Section>
 
           <Section title="Capital income: what is taxed when">
-            <p>
-              Per{" "}
-              <a href="https://www.jusline.at/gesetz/estg/paragraf/27a" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
-                §27a EStG 1988
-              </a>{" "}
-              all capital income is taxed at the special rate of <strong className="text-foreground">27.5%</strong>. Since Scalable has no domestic withholding obligation (§93 Abs 2 Z 2 EStG), gains, dividends, interest and deemed distributions must be reported in the assessment.
-            </p>
+            <p>Tax depends on the type of income and whether Austrian KESt was actually withheld. For example, the rate on most securities gains is 27.5%, whereas interest on bank deposits generally has a 25% special rate. Do not copy income from the post-switch period into a pre-switch total.</p>
           </Section>
 
           <Section title="Crypto ETPs &ne; cryptocurrencies — a critical distinction">
@@ -186,27 +164,18 @@ export default function ScalableEnPage() {
             </div>
             <p className="text-xs mt-2">
               Always verify against the current year's form:{" "}
-              <a href="https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfs/2024/E1kv.pdf" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
-                BMF E1kv 2024 (PDF)
+              <a href="https://service.bmf.gv.at/service/anwend/formulare/show_det.asp?MIdVal=46800" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
+                BMF: E1kv 2025
               </a>
             </p>
           </Section>
 
-          <Section title="Tax year 2025: the &ldquo;split year&rdquo; case">
-            <p>
-              For 2025 Scalable is non-tax-simple throughout. <em>Plus</em> the depot transfer in December 2025 makes things tricky.
-            </p>
-            <ul className="list-disc pl-4 space-y-2">
-              <li><strong className="text-foreground">With timely FinanzOnline notification (by 9 Jan 2026):</strong> cost basis carries over to the new depot, no taxable event.</li>
-              <li><strong className="text-foreground">Without timely notification:</strong> market value on the transfer day counts as proceeds &rarr; KZ 994 with a deemed gain (market value minus cost basis), 27.5% income tax due.</li>
-              <li><strong className="text-foreground">If Scalable activates KeSt withholding in 2026:</strong> you'll have a year with two regimes (self-declaration for Q1, automatic for Q2&ndash;Q4). Same model as Trade Republic Austria after activation in April 2025.</li>
-            </ul>
+          <Section title="2025 in review: the separate Baader migration">
+            <p>Check your actual transfer date and the records that applied at the time. This was the move away from Baader and not the October 2026 Austrian-branch launch. If a past notice was late or missing, have the individual case checked before changing the return.</p>
           </Section>
 
           <Section title="Loss netting at Scalable">
-            <p>
-              Without a domestic depositary, Scalable <strong className="text-foreground">cannot perform automatic loss netting</strong> per §93 Abs 6 EStG. You do it yourself via E1kv. Losses within the 27.5% bucket are netting-eligible across brokers &mdash; e.g. IBKR gains with Scalable losses.
-            </p>
+            <p>Keep any amounts already offset or withheld by the Austrian branch separate from the pre-switch period and from other brokers. A cross-broker offset, where eligible, is handled through the tax assessment; do not assume all losses can offset all income.</p>
             <p>
               Details:{" "}
               <Link href="/en/ratgeber/austrian-loss-netting" className="text-foreground underline underline-offset-2">
@@ -243,7 +212,7 @@ export default function ScalableEnPage() {
               <li><a href="https://www.jusline.at/gesetz/estg/paragraf/93" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">§93 EStG</a> &mdash; KeSt withholding obligations</li>
               <li><a href="https://www.jusline.at/gesetz/invfg_2011/paragraf/186" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">§186 InvFG 2011</a> &mdash; AgE and flat-rate taxation</li>
               <li><a href="https://www.bmf.gv.at/themen/steuern/sparen-veranlagen/besteuerung-kapitalertraege-inland.html" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">BMF: capital income taxation</a></li>
-              <li><a href="https://formulare.bmf.gv.at/service/formulare/inter-Steuern/pdfs/2024/E1kv.pdf" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">BMF E1kv 2024 (PDF)</a></li>
+              <li><a href="https://service.bmf.gv.at/service/anwend/formulare/show_det.asp?MIdVal=46800" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">BMF: E1kv 2025</a></li>
               <li><a href="https://my.oekb.at/kapitalmarkt-services/fonds-info/sd/af/f" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">OeKB Fund Info / Reporting Funds</a></li>
               <li><a href="https://help.scalable.capital/steuern-de12f868" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">Scalable Help Center &mdash; Tax</a></li>
               <li><a href="https://at.scalable.capital/steuerleicht" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">Scalable Steuerleicht landing page Austria</a></li>

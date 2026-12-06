@@ -44,7 +44,7 @@ export default function E1kvGuidePage() {
             How to Fill in the E1kv: Step-by-Step Guide for Investors
           </h1>
           <p className="text-base text-muted-foreground leading-relaxed">
-            The E1kv is the Austrian supplementary tax form for capital income that was not automatically taxed at source. If you invest through a non-tax-simple broker such as Interactive Brokers or Scalable Capital, you must file it every year. This guide explains what goes where.
+            The E1kv is the Austrian supplementary tax form for capital income that was not automatically taxed at source. If your account does not withhold Austrian KESt, check whether you need to report the income in your tax return. This guide explains what goes where.
           </p>
         </header>
 
@@ -55,7 +55,7 @@ export default function E1kvGuidePage() {
               The <strong className="text-foreground">E1kv</strong> (Beilage zur Einkommensteuererklärung für Einkünfte aus Kapitalvermögen) is a supplementary schedule to the Austrian income tax return. You need it whenever you have capital income from sources for which no Austrian capital gains tax (KeSt) was automatically withheld.
             </p>
             <p>
-              This affects investors who use foreign brokers such as <strong className="text-foreground">Interactive Brokers</strong>, <strong className="text-foreground">Scalable Capital</strong>, or <strong className="text-foreground">DEGIRO Germany</strong>. What matters is not the brand name but whether Austrian KeSt is actually withheld for your account.
+              This affects investors who use foreign brokers such as <strong className="text-foreground">Interactive Brokers</strong>, <Link href="/en/ratgeber/scalable-capital-austria-tax" className="text-foreground underline underline-offset-2">Scalable before the switch to its Austrian branch</Link>, or <strong className="text-foreground">DEGIRO Germany</strong>. What matters is not the brand name but whether Austrian KeSt is actually withheld for your account.
             </p>
             <p>
               Note: <strong className="text-foreground">Trade Republic</strong> became tax-simple (steuereinfach) in Austria on 24 April 2025. For the tax year 2024 and the period before April 2025, you still need to file an E1kv.
