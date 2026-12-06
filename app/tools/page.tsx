@@ -13,7 +13,7 @@ const tools = [
     slug: "kest-rechner",
     title: "KESt-Rechner Österreich",
     description:
-      "Berechne deine Kapitalertragsteuer auf Dividenden, Kursgewinne und ausschüttungsgleiche Erträge — inkl. Verlustausgleich und Quellensteuer-Anrechnung.",
+      "Berechne deine Kapitalertragsteuer auf Dividenden, Kursgewinne und ausschüttungsgleiche Erträge — inkl. Verlustausgleich und Schätzung der Quellensteuer-Anrechnung für einfache Fälle.",
     keyword: "KESt · 27,5% · Verlustausgleich",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">

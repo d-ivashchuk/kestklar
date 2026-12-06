@@ -5,7 +5,7 @@ import { JsonLdSoftwareApplication } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "KESt-Rechner Österreich – Kapitalertragsteuer berechnen – KestKlar",
   description:
-    "Kostenloser KESt-Rechner: Berechne die 27,5% Kapitalertragsteuer auf Dividenden, Kursgewinne und ausschüttungsgleiche Erträge. Mit Verlustausgleich und Quellensteuer-Anrechnung nach §27 EStG.",
+    "Kostenloser KESt-Rechner: Berechne die 27,5% Kapitalertragsteuer auf Dividenden, Kursgewinne und ausschüttungsgleiche Erträge. Mit Verlustausgleich und einer Schätzung der Quellensteuer-Anrechnung für einfache Fälle.",
   alternates: { canonical: "https://kestklar.at/tools/kest-rechner" },
 };
 
@@ -15,7 +15,7 @@ export default function KestRechnerPage() {
       <JsonLdSoftwareApplication
         name="KESt-Rechner Österreich"
         url="https://kestklar.at/tools/kest-rechner"
-        description="Kostenloser Online-Rechner für die österreichische Kapitalertragsteuer (27,5%) mit Verlustausgleich nach §27 Abs 8 EStG und Quellensteuer-Anrechnung."
+        description="Kostenloser Online-Rechner für die österreichische Kapitalertragsteuer (27,5%) mit Verlustausgleich nach §27 Abs 8 EStG und Schätzung der Quellensteuer-Anrechnung für einfache Fälle."
       />
 
       <div className="mb-10">
@@ -28,7 +28,7 @@ export default function KestRechnerPage() {
         <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
           Berechne deine österreichische Kapitalertragsteuer (27,5%) auf Dividenden, Kursgewinne und
           ausschüttungsgleiche Erträge — inklusive automatischem Verlustausgleich nach §27 Abs 8 EStG
-          und Anrechnung ausländischer Quellensteuer.
+          und einer Schätzung der Quellensteuer-Anrechnung für einfache Fälle.
         </p>
       </div>
 
