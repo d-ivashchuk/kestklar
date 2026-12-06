@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const ratgeberPages = [
     "e1kv-ausfuellen",
+    "steuerreporting-oesterreich",
     "ausschuettungsgleiche-ertraege",
     "kest-berechnen",
     "interactive-brokers-steuer-oesterreich",

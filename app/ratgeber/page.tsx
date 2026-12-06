@@ -17,6 +17,14 @@ const articles = [
     readTime: "6 min",
   },
   {
+    slug: "steuerreporting-oesterreich",
+    title: "Steuerreporting Österreich: Welche Unterlagen brauchst du fürs E1kv?",
+    description:
+      "Was du bei österreichischen und ausländischen Brokern anfordern solltest und warum bei mehreren Depots die Jahressumme allein nicht reicht.",
+    keyword: "Steuerreporting · E1kv · Depot",
+    readTime: "4 min",
+  },
+  {
     slug: "ausschuettungsgleiche-ertraege",
     title: "Ausschüttungsgleiche Erträge: Was sie sind und wie du sie versteuern musst",
     description:
