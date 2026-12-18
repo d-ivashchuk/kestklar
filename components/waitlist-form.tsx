@@ -4,7 +4,19 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useLang } from "@/lib/i18n";
 
-export function WaitlistForm({ size = "default" }: { size?: "default" | "large" }) {
+export function WaitlistForm({
+  size = "default",
+  source = "waitlist",
+  submitLabel,
+  emailLabel,
+  stackOnMobile = false,
+}: {
+  size?: "default" | "large";
+  source?: "waitlist" | "e1kv-guide-top" | "e1kv-guide-bottom";
+  submitLabel?: string;
+  emailLabel?: string;
+  stackOnMobile?: boolean;
+}) {
   const { t } = useLang();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading">("idle");
@@ -17,7 +29,7 @@ export function WaitlistForm({ size = "default" }: { size?: "default" | "large" 
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, source }),
       });
 
       if (res.status === 409) {
@@ -36,14 +48,16 @@ export function WaitlistForm({ size = "default" }: { size?: "default" | "large" 
   }
 
   return (
-    <form onSubmit={handleSubmit} className={`flex gap-2 ${size === "large" ? "max-w-md" : "max-w-sm"} w-full`}>
+    <form onSubmit={handleSubmit} className={`flex gap-2 ${stackOnMobile ? "flex-col sm:flex-row max-w-full" : size === "large" ? "max-w-md" : "max-w-sm"} w-full`}>
       <input
         type="email"
+        autoComplete="email"
+        aria-label={emailLabel ?? t.waitlistPlaceholder}
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        placeholder={t.waitlistPlaceholder}
-        className={`flex-1 border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 transition-colors font-sans
+        placeholder={emailLabel ?? t.waitlistPlaceholder}
+        className={`flex-1 min-w-0 border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 transition-colors font-sans
           ${size === "large" ? "px-4 py-3 text-sm" : "px-3 py-2 text-sm"}`}
       />
       <button
@@ -52,7 +66,7 @@ export function WaitlistForm({ size = "default" }: { size?: "default" | "large" 
         className={`bg-foreground text-background font-medium font-sans hover:opacity-80 transition-opacity disabled:opacity-50 whitespace-nowrap
           ${size === "large" ? "px-5 py-3 text-sm" : "px-4 py-2 text-sm"}`}
       >
-        {status === "loading" ? "…" : t.waitlistBtn}
+        {status === "loading" ? "…" : submitLabel ?? t.waitlistBtn}
       </button>
     </form>
   );

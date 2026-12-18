@@ -2,17 +2,22 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   try {
-    const { email } = await req.json();
+    const { email, source } = await req.json();
+    const signupSource =
+      source === "e1kv-guide-top" || source === "e1kv-guide-bottom" ? source : "waitlist";
 
-    if (!email || !email.includes("@")) {
+    if (typeof email !== "string" || !email.includes("@")) {
       return NextResponse.json({ error: "Invalid email" }, { status: 400 });
     }
 
     const loopsApiKey = process.env.LOOPS_API_KEY;
 
     if (!loopsApiKey) {
-      // Dev mode: just log and return success
-      console.log("LOOPS_API_KEY not set. Would have added:", email);
+      // Never count a simulated signup as a production conversion.
+      if (process.env.NODE_ENV === "production") {
+        return NextResponse.json({ error: "Waitlist unavailable" }, { status: 503 });
+      }
+      console.log("LOOPS_API_KEY not set; simulated signup");
       return NextResponse.json({ success: true });
     }
 
@@ -35,7 +40,7 @@ export async function POST(req: NextRequest) {
       },
       body: JSON.stringify({
         email,
-        source: "waitlist",
+        source: signupSource,
         subscribed: true,
         userGroup: "waitlist",
       }),
